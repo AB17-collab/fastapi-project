@@ -2,6 +2,7 @@ from typing import Optional
 from fastapi import FastAPI
 from pydantic import BaseModel
 from datetime import datetime
+import uvicorn
 
 app = FastAPI()
 
@@ -41,3 +42,10 @@ class Blog(BaseModel):
 @app.post("/blog/new")
 def create_blog(blog: Blog):
     return {"data": {'title': blog.title, 'content': blog.content, 'published': blog.published}}
+
+
+
+
+# if __name__ == "__main__":
+#     import uvicorn
+#     uvicorn.run(app, host="127.0.0.1", port=9000)
